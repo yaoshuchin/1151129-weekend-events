@@ -287,3 +287,18 @@ with open('events.csv', 'w', encoding='utf-8-sig', newline='') as f:
         ])
 
 print("All Excel workbooks, JSON, and CSV updated successfully!")
+
+# 自動同步更新至 Google 雲端硬碟 (資料夾 ID: 1OE6h_yZXb3Ddb2lBQ-Du1q3K7vvQRIU8)
+import subprocess
+
+file_sync_map = {
+    '1tJe2lVdYvfls4OrqSCsAumC6zGrDvQ35': os.path.join(workspace_dir, '週末活動彙整_1151201起.xlsx'),
+    '15YO4KMJaHuR970utkyn1m-ay6zr4idgy': os.path.join(workspace_dir, '2026全台及中部週末活動彙整_1151201起.xlsx')
+}
+
+for file_id, local_file in file_sync_map.items():
+    try:
+        res = subprocess.run(['gdrive', 'mutate', 'update', file_id, local_file], capture_output=True, text=True, check=True)
+        print(f"Auto-synced to Google Drive: {os.path.basename(local_file)} -> {res.stdout.strip()}")
+    except Exception as ex:
+        print(f"Sync warning for {local_file}: {ex}")
