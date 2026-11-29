@@ -250,17 +250,12 @@ for cfg in sheet_configs:
 
 wb.remove(default_sheet)
 
-# 儲存 Excel 到工作區與桌面
+# 儲存 Excel 到專案工作區目錄 (C:\antigravity\1151129週末活動蒐集)
+workspace_dir = r'C:\antigravity\1151129週末活動蒐集'
 wb_paths = [
-    '周末活動彙整_1151201起.xlsx',
-    '週末活動彙整_1151201起.xlsx',
-    '2026全台及中部週末活動彙整_1151201起.xlsx',
-    r'C:\Users\Administrator\Desktop\1151129週末活動蒐集\週末活動彙整_1151201起.xlsx',
-    r'C:\Users\Administrator\Desktop\1151129週末活動蒐集\2026全台及中部週末活動彙整_1151201起.xlsx',
-    r'C:\Users\Administrator\Desktop\週末活動彙整_1151201起.xlsx'
+    os.path.join(workspace_dir, '週末活動彙整_1151201起.xlsx'),
+    os.path.join(workspace_dir, '2026全台及中部週末活動彙整_1151201起.xlsx')
 ]
-
-os.makedirs(r'C:\Users\Administrator\Desktop\1151129週末活動蒐集', exist_ok=True)
 
 for p in wb_paths:
     wb.save(p)
