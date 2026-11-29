@@ -562,17 +562,19 @@ html_content = f'''<!DOCTYPE html>
       }});
 
       if (state.sortMode === 'deadline') {{
-        result.sort((a, b) => {{
-          const aEnd = a.status.includes('即將結束') ? 0 : (a.status.includes('12月') ? 1 : 2);
-          const bEnd = b.status.includes('即將結束') ? 0 : (b.status.includes('12月') ? 1 : 2);
-          return aEnd - bEnd;
-        }});
+        result.sort((a, b) => (a.end_date || '').localeCompare(b.end_date || ''));
       }} else if (state.sortMode === 'city') {{
         result.sort((a, b) => a.city.localeCompare(b.city, 'zh-TW'));
       }} else if (state.sortMode === 'name') {{
         result.sort((a, b) => a.title.localeCompare(b.title, 'zh-TW'));
       }} else {{
-        result.sort((a, b) => a.id - b.id);
+        // 預設依活動時序先後順序排列 (先過期/11月活動，再12月至2027年)
+        result.sort((a, b) => {{
+          const aEnd = a.end_date || '';
+          const bEnd = b.end_date || '';
+          if (aEnd !== bEnd) return aEnd.localeCompare(bEnd);
+          return (a.start_date || '').localeCompare(b.start_date || '');
+        }});
       }}
 
       state.filteredEvents = result;
@@ -609,14 +611,14 @@ html_content = f'''<!DOCTYPE html>
         const isFav = state.favorites.includes(item.id);
 
         let statusBadge = '';
-        if (item.status.includes('即將結束')) {{
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500 text-white shadow-xs animate-pulse">🔥 11/30截止倒數</span>`;
-        }} else if (item.status.includes('跨年')) {{
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-600 text-white shadow-xs">🎆 跨年首選</span>`;
-        }} else if (item.status.includes('12月')) {{
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">🌟 熱烈進行中</span>`;
-        }} else {{
+        if (item.is_expired) {{
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500 text-white shadow-xs">⌛ 已截止</span>`;
+        }} else if (item.dec_status && item.dec_status.includes('跨年')) {{
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-600 text-white shadow-xs">🎆 跨年檔期</span>`;
+        }} else if (item.dec_status && item.dec_status.includes('常態')) {{
           statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">📌 常態展演</span>`;
+        }} else {{
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-xs">🌟 進行中</span>`;
         }}
 
         let tagPills = item.tags.map(t => {{
@@ -640,7 +642,7 @@ html_content = f'''<!DOCTYPE html>
         const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${{calTitle}}&details=${{calDetails}}&location=${{calLocation}}`;
 
         html += `
-          <div class="card-item bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden relative group">
+          <div class="card-item ${{item.is_expired ? 'bg-slate-100/90 border-slate-300 opacity-75' : 'bg-white border-slate-200/90'}} rounded-2xl border shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden relative group">
             
             <div class="p-5 pb-3">
               <div class="flex items-start justify-between gap-2 mb-2">
@@ -654,11 +656,11 @@ html_content = f'''<!DOCTYPE html>
                 </button>
               </div>
 
-              <h3 class="text-base font-bold text-slate-900 group-hover:text-rose-600 transition-colors line-clamp-2 leading-snug">
+              <h3 class="text-base font-bold ${{item.is_expired ? 'text-slate-500' : 'text-slate-900 group-hover:text-rose-600'}} transition-colors line-clamp-2 leading-snug">
                 ${{item.link ? `<a href="${{item.link}}" target="_blank" class="hover:underline flex items-center justify-between"><span>${{escapeHtml(item.title)}}</span><span class="text-xs text-rose-500 font-normal ml-1 shrink-0">🔗情報</span></a>` : escapeHtml(item.title)}}
               </h3>
 
-              <div class="mt-2 flex items-center text-xs font-semibold text-rose-600 bg-rose-50/80 px-2.5 py-1 rounded-lg w-fit">
+              <div class="mt-2 flex items-center text-xs font-semibold ${{item.is_expired ? 'text-slate-500 bg-slate-200/80' : 'text-rose-600 bg-rose-50/80'}} px-2.5 py-1 rounded-lg w-fit">
                 <span class="mr-1.5">📅</span>
                 <span>期間：${{escapeHtml(item.period)}}</span>
               </div>
@@ -710,7 +712,7 @@ html_content = f'''<!DOCTYPE html>
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${{encodeURIComponent(item.city + ' ' + item.title)}}`;
 
         html += `
-          <tr class="hover:bg-slate-50/80 transition-colors">
+          <tr class="${{item.is_expired ? 'bg-slate-100/80 text-slate-500 hover:bg-slate-200/60' : 'hover:bg-slate-50/80'}} transition-colors">
             <td class="px-4 py-3 text-center">
               <button onclick="toggleFavorite(${{item.id}})" class="hover:scale-110 transition-transform">${{isFav ? '❤️' : '🤍'}}</button>
             </td>
