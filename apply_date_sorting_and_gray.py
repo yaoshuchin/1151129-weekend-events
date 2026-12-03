@@ -40,6 +40,9 @@ def parse_dates_fixed(period):
             
         parsed.append(f"{current_year:04d}-{m:02d}-{d:02d}")
         
+    if '延期' in p:
+        return '2026-12-17', '2099-12-31', False
+
     if parsed:
         start_d = parsed[0]
         end_d = parsed[-1]
@@ -52,12 +55,15 @@ def parse_dates_fixed(period):
         if any(k in p for k in ['常態', '未定', '每週']):
             start_d = '2026-11-01'
             end_d = '2099-12-31'
+        elif '2027' in p or '116' in p:
+            start_d = '2027-01-01'
+            end_d = '2027-02-28'
         else:
             start_d = '2026-12-01'
             end_d = '2026-12-31'
             
-    # 判斷是否過期：基準日 2026-11-29。11/30 或之前結束者皆算已過期/截止
-    is_expired = (end_d <= '2026-11-30')
+    # 判斷是否過期：基準日 2026-12-04，早於今日結束者皆算已過期/截止
+    is_expired = (end_d < '2026-12-04')
     
     return start_d, end_d, is_expired
 
@@ -70,7 +76,7 @@ for e in events:
     
     # 狀態文字計算
     if exp:
-        e['dec_status'] = '⌛ 已截止 (11月底前)'
+        e['dec_status'] = '⌛ 已過期/截止'
     elif '2027' in end or '2027' in e['period']:
         e['dec_status'] = '🎆 跨年檔期 (至2027年)'
     elif end == '2099-12-31' or any(k in e['period'] for k in ['常態', '未定', '每週']):
