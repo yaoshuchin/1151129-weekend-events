@@ -55,17 +55,48 @@ html_content = f'''<!DOCTYPE html>
       </div>
 
       <div class="flex items-center space-x-2 sm:space-x-3">
+        <!-- 右上方月曆檢索按鈕與下拉面板 -->
+        <div class="relative">
+          <button id="btnCalendarToggle" onclick="toggleCalendarPanel()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-xs hover:shadow hover:scale-105 active:scale-95 transition-all flex items-center space-x-1.5">
+            <span>📅</span>
+            <span id="calendarBtnLabel">月曆查活動</span>
+          </button>
+          <div id="calendarDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 text-slate-800">
+            <div class="flex items-center justify-between mb-3">
+              <button onclick="changeCalendarMonth(-1)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 font-bold">◀</button>
+              <div id="calendarMonthTitle" class="text-sm font-bold text-slate-900">2026年 12月</div>
+              <button onclick="changeCalendarMonth(1)" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 font-bold">▶</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-1.5">
+              <div class="text-rose-500">日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div class="text-rose-500">六</div>
+            </div>
+            <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span class="flex items-center space-x-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span><span>有活動</span></span>
+              <div class="flex items-center space-x-2">
+                <button onclick="selectCalendarToday()" class="text-emerald-600 font-semibold hover:underline">今天</button>
+                <button onclick="clearCalendarDate()" class="text-rose-600 font-semibold hover:underline">顯示全部</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR碼與短網址按鈕 -->
+        <button onclick="openShareModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 active:scale-95 transition-all flex items-center space-x-1">
+          <span>📱</span>
+          <span class="hidden sm:inline">QR碼 / 短網址</span>
+        </button>
+
         <!-- 命運轉盤 / 隨機抽活動按鈕 -->
         <button id="btnLucky" onclick="openLuckyModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-xs hover:shadow hover:scale-105 active:scale-95 transition-all flex items-center space-x-1">
           <span>🎲</span>
-          <span class="hidden sm:inline">今天去哪？</span>
-          <span class="sm:hidden">抽活動</span>
+          <span class="hidden lg:inline">今天去哪？</span>
         </button>
 
         <!-- 我的收藏切換 -->
         <button id="btnFavoriteToggle" onclick="toggleFavoriteFilter()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 active:scale-95 transition-all flex items-center space-x-1.5">
           <span>❤️</span>
-          <span class="hidden sm:inline">我的行程願望</span>
+          <span class="hidden lg:inline">願望清單</span>
           <span id="favCountBadge" class="px-1.5 py-0.2 bg-rose-500 text-white text-xs font-bold rounded-full">0</span>
         </button>
 
@@ -248,12 +279,22 @@ html_content = f'''<!DOCTYPE html>
   <!-- 內容呈現區 -->
   <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1">
     <!-- 篩選結果狀態條 -->
-    <div class="flex items-center justify-between mb-5 text-sm text-slate-500">
-      <div>
-        找到符合條件的活動共 <span id="resultCount" class="font-bold text-rose-600 text-base">106</span> 檔
-        <span id="filterSummary" class="ml-2 text-xs text-slate-400"></span>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-sm text-slate-500">
+      <div class="flex flex-wrap items-center gap-2">
+        <span>找到符合條件的活動共 <span id="resultCount" class="font-bold text-rose-600 text-base">0</span> 檔</span>
+        <span id="selectedDateBadge" class="hidden inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+          <span>📅 <span id="selectedDateText"></span></span>
+          <button onclick="clearCalendarDate()" class="ml-1 text-emerald-700 hover:text-rose-600 font-black">✕</button>
+        </span>
+        <span id="filterSummary" class="text-xs text-slate-400"></span>
       </div>
-      <button onclick="resetAllFilters()" class="text-xs text-slate-400 hover:text-rose-600 underline">重設所有篩選</button>
+      <div class="flex items-center space-x-4">
+        <label class="inline-flex items-center space-x-1.5 text-xs text-slate-600 cursor-pointer select-none">
+          <input type="checkbox" id="chkShowExpired" onchange="toggleShowExpired()" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+          <span>顯示已過期活動</span>
+        </label>
+        <button onclick="resetAllFilters()" class="text-xs text-slate-400 hover:text-rose-600 underline">重設所有篩選</button>
+      </div>
     </div>
 
     <!-- 1. 卡片瀑布流模式 (Grid View) -->
@@ -356,9 +397,57 @@ html_content = f'''<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- QR碼與短網址分享視窗 -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative text-center space-y-4">
+      <button onclick="closeShareModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      <h3 class="text-lg font-extrabold text-slate-900">📱 網站 QR 碼與短網址</h3>
+      <p class="text-xs text-slate-500">手機掃描 QR 碼或點選複製短網址即可分享給親友</p>
+      <div class="flex justify-center">
+        <div class="p-3 bg-white rounded-2xl border-2 border-slate-100 shadow-sm">
+          <img src="qrcode.png" alt="網站 QR Code" class="w-44 h-44 object-contain mx-auto">
+        </div>
+      </div>
+      <div class="space-y-2.5 text-left text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="truncate">
+            <span class="font-bold text-indigo-600 block">主短網址 (TinyURL)</span>
+            <a href="https://tinyurl.com/28uwfktl" target="_blank" class="text-slate-700 hover:underline">https://tinyurl.com/28uwfktl</a>
+          </div>
+          <button onclick="copyUrl('https://tinyurl.com/28uwfktl')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shrink-0">複製</button>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="truncate">
+            <span class="font-bold text-emerald-600 block">備用短網址 (is.gd)</span>
+            <a href="https://is.gd/L3IjRi" target="_blank" class="text-slate-700 hover:underline">https://is.gd/L3IjRi</a>
+          </div>
+          <button onclick="copyUrl('https://is.gd/L3IjRi')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 shrink-0">複製</button>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="truncate">
+            <span class="font-bold text-slate-500 block">完整官方網址</span>
+            <span class="text-slate-600">https://yaoshuchin.github.io/1151129-weekend-events/</span>
+          </div>
+          <button onclick="copyUrl('https://yaoshuchin.github.io/1151129-weekend-events/')" class="px-2.5 py-1 rounded-lg bg-slate-700 text-white font-semibold hover:bg-slate-800 shrink-0">複製</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 核心資料集與應用程式腳本 -->
   <script>
-    // 內嵌全部 106 筆資料，支援離線與無本機 CORS 障礙直接開啟
+    // 取得瀏覽器實際今日日期 (YYYY-MM-DD)
+    function getActualTodayStr() {{
+      const d = new Date();
+      return `${{d.getFullYear()}}-${{String(d.getMonth() + 1).padStart(2, '0')}}-${{String(d.getDate()).padStart(2, '0')}}`;
+    }}
+
+    function isItemExpired(item, todayStr) {{
+      if (!item.end_date || item.end_date === '2099-12-31') return false;
+      return item.end_date < todayStr;
+    }}
+
+    // 內嵌全部活動資料
     window.RAW_EVENTS = {events_json_str};
 
     // 應用狀態
@@ -373,6 +462,10 @@ html_content = f'''<!DOCTYPE html>
       sortMode: 'default',
       viewMode: 'grid',
       onlyFavorites: false,
+      hideExpired: true,
+      selectedDate: '',
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth() + 1,
       favorites: JSON.parse(localStorage.getItem('weekend_events_favs') || '[]')
     }};
 
@@ -383,7 +476,18 @@ html_content = f'''<!DOCTYPE html>
     document.addEventListener('DOMContentLoaded', () => {{
       initCityFilter();
       updateFavoriteBadge();
+      renderCalendar();
       applyFilters();
+      // 點擊外部關閉月曆下拉面板
+      document.addEventListener('click', (e) => {{
+        const calWrap = document.getElementById('calendarDropdown');
+        const calBtn = document.getElementById('btnCalendarToggle');
+        if (calWrap && !calWrap.classList.contains('hidden')) {{
+          if (!calWrap.contains(e.target) && !calBtn.contains(e.target)) {{
+            calWrap.classList.add('hidden');
+          }}
+        }}
+      }});
     }});
 
     // 取得所有唯一縣市清單
@@ -504,6 +608,116 @@ html_content = f'''<!DOCTYPE html>
       applyFilters();
     }}
 
+    function toggleShowExpired() {{
+      state.hideExpired = !document.getElementById('chkShowExpired').checked;
+      renderCalendar();
+      applyFilters();
+    }}
+
+    // 右上方月曆檢索功能
+    function toggleCalendarPanel() {{
+      const panel = document.getElementById('calendarDropdown');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {{
+        renderCalendar();
+      }}
+    }}
+
+    function changeCalendarMonth(delta) {{
+      state.calMonth += delta;
+      if (state.calMonth > 12) {{
+        state.calMonth = 1;
+        state.calYear += 1;
+      }} else if (state.calMonth < 1) {{
+        state.calMonth = 12;
+        state.calYear -= 1;
+      }}
+      renderCalendar();
+    }}
+
+    function dateHasEvents(dateStr, todayStr) {{
+      return state.events.some(item => {{
+        if (state.hideExpired && isItemExpired(item, todayStr)) return false;
+        const s = item.start_date || '2026-11-01';
+        const e = item.end_date || '2099-12-31';
+        return s <= dateStr && dateStr <= e;
+      }});
+    }}
+
+    function renderCalendar() {{
+      const y = state.calYear;
+      const m = state.calMonth;
+      document.getElementById('calendarMonthTitle').textContent = `${{y}}年 ${{m}}月`;
+      const grid = document.getElementById('calendarDaysGrid');
+      const firstDay = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const todayStr = getActualTodayStr();
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {{
+        html += '<div></div>';
+      }}
+      for (let d = 1; d <= daysInMonth; d++) {{
+        const dateStr = `${{y}}-${{String(m).padStart(2, '0')}}-${{String(d).padStart(2, '0')}}`;
+        const isToday = (dateStr === todayStr);
+        const isSelected = (dateStr === state.selectedDate);
+        const hasEvt = dateHasEvents(dateStr, todayStr);
+
+        let cls = 'relative py-1.5 rounded-lg font-medium transition-all flex flex-col items-center justify-center ';
+        if (isSelected) {{
+          cls += 'bg-emerald-600 text-white font-bold shadow-sm';
+        }} else if (isToday) {{
+          cls += 'bg-rose-50 text-rose-700 font-bold border border-rose-300 hover:bg-rose-100';
+        }} else {{
+          cls += 'hover:bg-slate-100 text-slate-700';
+        }}
+
+        const dot = hasEvt ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${{isSelected ? 'bg-white' : 'bg-emerald-500'}}"></span>` : `<span class="w-1.5 h-1.5 mt-0.5"></span>`;
+        html += `<button onclick="selectCalendarDate('${{dateStr}}')" class="${{cls}}"><span>${{d}}</span>${{dot}}</button>`;
+      }}
+      grid.innerHTML = html;
+    }}
+
+    function selectCalendarDate(dateStr) {{
+      state.selectedDate = dateStr;
+      document.getElementById('calendarBtnLabel').textContent = dateStr.slice(5).replace('-', '/');
+      document.getElementById('selectedDateText').textContent = `檢索日期：${{dateStr}}`;
+      document.getElementById('selectedDateBadge').classList.remove('hidden');
+      document.getElementById('calendarDropdown').classList.add('hidden');
+      renderCalendar();
+      applyFilters();
+    }}
+
+    function selectCalendarToday() {{
+      const todayStr = getActualTodayStr();
+      const now = new Date();
+      state.calYear = now.getFullYear();
+      state.calMonth = now.getMonth() + 1;
+      selectCalendarDate(todayStr);
+    }}
+
+    function clearCalendarDate() {{
+      state.selectedDate = '';
+      document.getElementById('calendarBtnLabel').textContent = '月曆查活動';
+      document.getElementById('selectedDateBadge').classList.add('hidden');
+      renderCalendar();
+      applyFilters();
+    }}
+
+    function openShareModal() {{
+      document.getElementById('shareModal').classList.remove('hidden');
+    }}
+
+    function closeShareModal() {{
+      document.getElementById('shareModal').classList.add('hidden');
+    }}
+
+    function copyUrl(url) {{
+      navigator.clipboard.writeText(url).then(() => {{
+        showToast('已複製網址：' + url);
+      }});
+    }}
+
     function resetAllFilters() {{
       state.searchKeyword = '';
       state.currentRegion = 'ALL';
@@ -512,22 +726,42 @@ html_content = f'''<!DOCTYPE html>
       state.statusFilter = 'ALL';
       state.onlyFavorites = false;
       state.sortMode = 'default';
+      state.selectedDate = '';
+      state.hideExpired = true;
 
       document.getElementById('searchInput').value = '';
       document.getElementById('btnClearSearch').classList.add('hidden');
       document.getElementById('sortSelect').value = 'default';
+      document.getElementById('chkShowExpired').checked = false;
+      document.getElementById('calendarBtnLabel').textContent = '月曆查活動';
+      document.getElementById('selectedDateBadge').classList.add('hidden');
 
       const favBtn = document.getElementById('btnFavoriteToggle');
       favBtn.classList.add('bg-rose-50', 'text-rose-700');
       favBtn.classList.remove('bg-rose-600', 'text-white');
 
+      renderCalendar();
       setRegionFilter('ALL');
       setTagFilter('ALL');
     }}
 
     // 核心資料過濾與排序
     function applyFilters() {{
+      const todayStr = getActualTodayStr();
       let result = state.events.filter(item => {{
+        const expired = isItemExpired(item, todayStr);
+        if (state.hideExpired && expired) {{
+          return false;
+        }}
+
+        if (state.selectedDate) {{
+          const s = item.start_date || '2026-11-01';
+          const e = item.end_date || '2099-12-31';
+          if (!(s <= state.selectedDate && state.selectedDate <= e)) {{
+            return false;
+          }}
+        }}
+
         if (state.onlyFavorites && !state.favorites.includes(item.id)) {{
           return false;
         }}
