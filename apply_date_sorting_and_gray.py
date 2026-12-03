@@ -304,7 +304,7 @@ file_sync_map = {
 
 for file_id, local_file in file_sync_map.items():
     try:
-        res = subprocess.run(['gdrive', 'mutate', 'update', file_id, local_file], capture_output=True, text=True, check=True)
+        res = subprocess.run(f'gdrive mutate update {file_id} "{local_file}"', shell=True, capture_output=True, text=True, check=True)
         print(f"Auto-synced to Google Drive: {os.path.basename(local_file)} -> {res.stdout.strip()}")
     except Exception as ex:
         print(f"Sync warning for {local_file}: {ex}")
