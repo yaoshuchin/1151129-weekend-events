@@ -18,8 +18,13 @@ for e in events:
 def parse_dates_fixed(period):
     p = period.strip()
     
-    # 抽取模式: (年份)? 月 / 日
-    matches = re.findall(r'(?:(2026|2027|115|116)[/\.年])?(\d{1,2})[/\.月](\d{1,2})', p)
+    if '延期' in p:
+        return '2026-12-17', '2099-12-31', False
+    if '2個月' in p and '9/24' in p:
+        return '2026-09-24', '2026-11-24', True
+
+    # 抽取模式: (?<!\d)(年份)? 月 / 日 (確保不會把 115/12 誤判為 15/12)
+    matches = re.findall(r'(?<!\d)(?:(2026|2027|115|116)[/\.年])?(\d{1,2})[/\.月](\d{1,2})(?!\d)', p)
     
     parsed = []
     current_year = 2026
@@ -27,12 +32,13 @@ def parse_dates_fixed(period):
     for y_str, m_str, d_str in matches:
         m = int(m_str)
         d = int(d_str)
+        if not (1 <= m <= 12 and 1 <= d <= 31):
+            continue
         if y_str in ['2027', '116']:
             current_year = 2027
         elif y_str in ['2026', '115']:
             current_year = 2026
         elif '2027' in p or '116' in p:
-            # 如果前面已經切換為 2027，或者月份跨年 (例如從 11, 12月跳到 1~8月)
             if current_year == 2027 or m <= 8:
                 current_year = 2027
         else:
@@ -40,17 +46,15 @@ def parse_dates_fixed(period):
             
         parsed.append(f"{current_year:04d}-{m:02d}-{d:02d}")
         
-    if '延期' in p:
-        return '2026-12-17', '2099-12-31', False
-
+    p_no_today = p.replace('即日起', '')
     if parsed:
         start_d = parsed[0]
         end_d = parsed[-1]
-        if len(parsed) == 1 and ('起' in p or '常態' in p):
-            end_d = '2099-12-31'
-        if len(parsed) == 1 and '即日起' in p and '~' in p:
+        if len(parsed) == 1 and ('至' in p_no_today or '截止' in p_no_today or '~' in p):
             start_d = '2026-11-01'
             end_d = parsed[0]
+        elif len(parsed) == 1 and ('起' in p_no_today or '常態' in p):
+            end_d = '2099-12-31'
     else:
         if any(k in p for k in ['常態', '未定', '每週']):
             start_d = '2026-11-01'

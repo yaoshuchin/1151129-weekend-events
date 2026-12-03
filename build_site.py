@@ -497,8 +497,10 @@ html_content = f'''<!DOCTYPE html>
 
     function renderCityPills() {{
       const container = document.getElementById('cityContainer');
+      const todayStr = getActualTodayStr();
       let availableCities = new Set();
       state.events.forEach(e => {{
+        if (state.hideExpired && isItemExpired(e, todayStr)) return;
         if (state.currentRegion === 'ALL' || e.region === state.currentRegion) {{
           availableCities.add(e.city);
         }}
@@ -510,7 +512,7 @@ html_content = f'''<!DOCTYPE html>
       html += `<button onclick="setCityFilter('ALL')" class="city-pill px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${{state.currentCity === 'ALL' ? 'bg-slate-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}}" data-city="ALL">不限縣市</button>`;
       
       sortedCities.forEach(city => {{
-        const count = state.events.filter(e => e.city === city).length;
+        const count = state.events.filter(e => e.city === city && (!state.hideExpired || !isItemExpired(e, todayStr))).length;
         const active = state.currentCity === city;
         html += `<button onclick="setCityFilter('${{city}}')" class="city-pill px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${{active ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}}" data-city="${{city}}">${{city}} (${{count}})</button>`;
       }});
@@ -610,6 +612,7 @@ html_content = f'''<!DOCTYPE html>
 
     function toggleShowExpired() {{
       state.hideExpired = !document.getElementById('chkShowExpired').checked;
+      renderCityPills();
       renderCalendar();
       applyFilters();
     }}
@@ -839,13 +842,15 @@ html_content = f'''<!DOCTYPE html>
     // 渲染卡片視圖
     function renderGridView(events) {{
       const container = document.getElementById('eventsGrid');
+      const todayStr = getActualTodayStr();
       let html = '';
 
       events.forEach(item => {{
         const isFav = state.favorites.includes(item.id);
+        const expired = isItemExpired(item, todayStr);
 
         let statusBadge = '';
-        if (item.is_expired) {{
+        if (expired) {{
           statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500 text-white shadow-xs">⌛ 已截止</span>`;
         }} else if (item.dec_status && item.dec_status.includes('跨年')) {{
           statusBadge = `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-600 text-white shadow-xs">🎆 跨年檔期</span>`;
@@ -876,7 +881,7 @@ html_content = f'''<!DOCTYPE html>
         const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${{calTitle}}&details=${{calDetails}}&location=${{calLocation}}`;
 
         html += `
-          <div class="card-item ${{item.is_expired ? 'bg-slate-100/90 border-slate-300 opacity-75' : 'bg-white border-slate-200/90'}} rounded-2xl border shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden relative group">
+          <div class="card-item ${{expired ? 'bg-slate-100/90 border-slate-300 opacity-75' : 'bg-white border-slate-200/90'}} rounded-2xl border shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between overflow-hidden relative group">
             
             <div class="p-5 pb-3">
               <div class="flex items-start justify-between gap-2 mb-2">
@@ -890,11 +895,11 @@ html_content = f'''<!DOCTYPE html>
                 </button>
               </div>
 
-              <h3 class="text-base font-bold ${{item.is_expired ? 'text-slate-500' : 'text-slate-900 group-hover:text-rose-600'}} transition-colors line-clamp-2 leading-snug">
+              <h3 class="text-base font-bold ${{expired ? 'text-slate-500' : 'text-slate-900 group-hover:text-rose-600'}} transition-colors line-clamp-2 leading-snug">
                 ${{item.link ? `<a href="${{item.link}}" target="_blank" class="hover:underline flex items-center justify-between"><span>${{escapeHtml(item.title)}}</span><span class="text-xs text-rose-500 font-normal ml-1 shrink-0">🔗情報</span></a>` : escapeHtml(item.title)}}
               </h3>
 
-              <div class="mt-2 flex items-center text-xs font-semibold ${{item.is_expired ? 'text-slate-500 bg-slate-200/80' : 'text-rose-600 bg-rose-50/80'}} px-2.5 py-1 rounded-lg w-fit">
+              <div class="mt-2 flex items-center text-xs font-semibold ${{expired ? 'text-slate-500 bg-slate-200/80' : 'text-rose-600 bg-rose-50/80'}} px-2.5 py-1 rounded-lg w-fit">
                 <span class="mr-1.5">📅</span>
                 <span>期間：${{escapeHtml(item.period)}}</span>
               </div>
@@ -939,14 +944,16 @@ html_content = f'''<!DOCTYPE html>
     // 渲染表格視圖
     function renderTableView(events) {{
       const tbody = document.getElementById('eventsTableBody');
+      const todayStr = getActualTodayStr();
       let html = '';
 
       events.forEach(item => {{
         const isFav = state.favorites.includes(item.id);
+        const expired = isItemExpired(item, todayStr);
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${{encodeURIComponent(item.city + ' ' + item.title)}}`;
 
         html += `
-          <tr class="${{item.is_expired ? 'bg-slate-100/80 text-slate-500 hover:bg-slate-200/60' : 'hover:bg-slate-50/80'}} transition-colors">
+          <tr class="${{expired ? 'bg-slate-100/80 text-slate-500 hover:bg-slate-200/60' : 'hover:bg-slate-50/80'}} transition-colors">
             <td class="px-4 py-3 text-center">
               <button onclick="toggleFavorite(${{item.id}})" class="hover:scale-110 transition-transform">${{isFav ? '❤️' : '🤍'}}</button>
             </td>

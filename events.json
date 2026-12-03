@@ -1,5 +1,27 @@
 [
   {
+    "id": 82,
+    "city": "雲林縣",
+    "raw_city": "雲林",
+    "region": "中部",
+    "title": "廖文和布袋戲五十週年慶-大勇俠系列展",
+    "link": "https://www.facebook.com/yunlin.puppet/posts/pfbid02c2jyn2jNWJFWuhzt1N8Qkj33gw99hFooYA76jasoG8yBEPbkzfhRxHM7vhHp69LLl",
+    "period": "9/24起~未定(週一.二休)",
+    "content": "雲林布袋戲館",
+    "note": "*已去",
+    "tags": [
+      "藝文特展",
+      "親子IP"
+    ],
+    "status": "常態展示",
+    "status_color": "blue",
+    "source": "Pinje部落格 (11/27更新)",
+    "start_date": "2026-11-01",
+    "end_date": "2026-09-24",
+    "is_expired": true,
+    "dec_status": "⌛ 已過期/截止"
+  },
+  {
     "city": "台中市",
     "raw_city": "台中",
     "region": "中部",
@@ -106,6 +128,27 @@
     "id": 122,
     "start_date": "2026-11-22",
     "end_date": "2026-11-22",
+    "is_expired": true,
+    "dec_status": "⌛ 已過期/截止"
+  },
+  {
+    "id": 13,
+    "city": "基隆市",
+    "raw_city": "基隆",
+    "region": "北部",
+    "title": "黃阿瑪的後宮生活×基隆400童樂會",
+    "link": "https://udn.com/vote2026/story/124652/9770964",
+    "period": "9/24起~2個月",
+    "content": "基隆港內港",
+    "note": "",
+    "tags": [
+      "親子IP"
+    ],
+    "status": "進行中",
+    "status_color": "green",
+    "source": "Pinje部落格 (11/27更新)",
+    "start_date": "2026-09-24",
+    "end_date": "2026-11-24",
     "is_expired": true,
     "dec_status": "⌛ 已過期/截止"
   },
@@ -834,6 +877,28 @@
     "source": "Pinje部落格 (11/27更新)",
     "start_date": "2026-11-01",
     "end_date": "2026-11-31",
+    "is_expired": true,
+    "dec_status": "⌛ 已過期/截止"
+  },
+  {
+    "city": "南投縣",
+    "raw_city": "南投",
+    "region": "中部",
+    "title": "【借書摸彩】南投縣政府文化局圖書館「閱讀．越好運」借書30冊送摸彩券",
+    "period": "即日起至115/12/1(二)截止",
+    "content": "到南投縣參與之公共圖書館單次借閱滿30冊，即可領取摸彩券1張！抽彩色電子書閱讀器、圖書禮券等百份好禮。數量有限送完為止。地點：南投縣各公共圖書館。",
+    "note": "*借書抽獎*彩色電子閱讀器*禮券摸彩",
+    "tags": [
+      "好康優惠",
+      "推薦活動"
+    ],
+    "status": "12月進行中",
+    "status_color": "amber",
+    "link": "https://www.facebook.com/share/p/1FBYtuTMH7/?mibextid=wwXIfr",
+    "source": "LINE群組分享 (劉怡蘭)",
+    "id": 134,
+    "start_date": "2026-11-01",
+    "end_date": "2026-12-01",
     "is_expired": true,
     "dec_status": "⌛ 已過期/截止"
   },
@@ -2206,6 +2271,50 @@
     "dec_status": "🌟 12/1後持續進行"
   },
   {
+    "id": 40,
+    "city": "新竹市/縣",
+    "raw_city": "新竹",
+    "region": "北部",
+    "title": "開物見藝六進匠語-探路進廟宮 體驗匠神通 客家傳統建築工藝特展",
+    "link": "https://www.facebook.com/HsinchuCountyArchives/posts/pfbid0q5nB1uwSHLFQJ32YTZsTdnX6LdcuiWVcdRzNSxZMQSUrHJB5zrVzKok9PYdk7DLwl",
+    "period": "延展至12/31(周一休)",
+    "content": "新竹縣縣史館",
+    "note": "*紀念章*已去",
+    "tags": [
+      "集章紀念",
+      "藝文特展"
+    ],
+    "status": "12月進行中",
+    "status_color": "amber",
+    "source": "Pinje部落格 (11/27更新)",
+    "start_date": "2026-11-01",
+    "end_date": "2026-12-31",
+    "is_expired": false,
+    "dec_status": "🌟 12/1後持續進行"
+  },
+  {
+    "city": "雲林縣",
+    "raw_city": "雲林",
+    "region": "中部",
+    "title": "【樂園平日優惠】劍湖山世界 50+ 啡享票專案（喝咖啡玩樂園）",
+    "period": "即日起至115/12/31 (平日適用)",
+    "content": "誰說樂園是小孩專利？50+快樂現在開始！年滿50歲平日入園只要199元/人，再加贈KU COFFEE酷咖啡美學館 100 元抵用券。地點：雲林縣古坑鄉大湖口67號。",
+    "note": "*滿50歲專屬*平日只要199*送100咖啡抵用券*劍湖山",
+    "tags": [
+      "主題樂園",
+      "好康優惠"
+    ],
+    "status": "12月進行中",
+    "status_color": "amber",
+    "link": "https://www.facebook.com/share/r/1JdxMdaWf1/?mibextid=wwXIfr",
+    "source": "LINE群組分享 (劉怡蘭)",
+    "id": 139,
+    "start_date": "2026-11-01",
+    "end_date": "2026-12-31",
+    "is_expired": false,
+    "dec_status": "🌟 12/1後持續進行"
+  },
+  {
     "city": "全台",
     "raw_city": "全台",
     "region": "全島通用",
@@ -2228,28 +2337,6 @@
     "dec_status": "🌟 12/1後持續進行"
   },
   {
-    "id": 40,
-    "city": "新竹市/縣",
-    "raw_city": "新竹",
-    "region": "北部",
-    "title": "開物見藝六進匠語-探路進廟宮 體驗匠神通 客家傳統建築工藝特展",
-    "link": "https://www.facebook.com/HsinchuCountyArchives/posts/pfbid0q5nB1uwSHLFQJ32YTZsTdnX6LdcuiWVcdRzNSxZMQSUrHJB5zrVzKok9PYdk7DLwl",
-    "period": "延展至12/31(周一休)",
-    "content": "新竹縣縣史館",
-    "note": "*紀念章*已去",
-    "tags": [
-      "集章紀念",
-      "藝文特展"
-    ],
-    "status": "12月進行中",
-    "status_color": "amber",
-    "source": "Pinje部落格 (11/27更新)",
-    "start_date": "2026-12-31",
-    "end_date": "2026-12-31",
-    "is_expired": false,
-    "dec_status": "🌟 12/1後持續進行"
-  },
-  {
     "city": "南投縣",
     "raw_city": "南投",
     "region": "中部",
@@ -2266,8 +2353,8 @@
     "link": "https://www.facebook.com/share/p/1HqoHEUhHx/?mibextid=wwXIfr",
     "source": "LINE群組分享 (劉怡蘭)",
     "id": 146,
-    "start_date": "2026-15-12",
-    "end_date": "2026-15-12",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
     "is_expired": false,
     "dec_status": "🌟 12/1後持續進行"
   },
@@ -2288,8 +2375,8 @@
     "link": "https://www.facebook.com/share/p/1A7qq1tRSB/?mibextid=wwXIfr",
     "source": "LINE群組分享 (劉怡蘭)",
     "id": 156,
-    "start_date": "2026-15-12",
-    "end_date": "2026-15-12",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
     "is_expired": false,
     "dec_status": "🌟 12/1後持續進行"
   },
@@ -2310,8 +2397,8 @@
     "link": "https://www.facebook.com/share/p/1CidzjTVkN/?mibextid=wwXIfr",
     "source": "LINE群組分享 (劉怡蘭)",
     "id": 157,
-    "start_date": "2026-15-12",
-    "end_date": "2026-15-12",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
     "is_expired": false,
     "dec_status": "🌟 12/1後持續進行"
   },
@@ -2332,8 +2419,8 @@
     "link": "https://www.facebook.com/share/p/1TSfUUkpUG/?mibextid=wwXIfr",
     "source": "LINE群組分享 (劉怡蘭)",
     "id": 158,
-    "start_date": "2026-15-12",
-    "end_date": "2026-15-12",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
     "is_expired": false,
     "dec_status": "🌟 12/1後持續進行"
   },
@@ -2354,8 +2441,8 @@
     "link": "https://www.facebook.com/share/p/19xqsTDLHR/?mibextid=wwXIfr",
     "source": "LINE群組分享 (劉怡蘭)",
     "id": 159,
-    "start_date": "2026-15-12",
-    "end_date": "2026-15-12",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
     "is_expired": false,
     "dec_status": "🌟 12/1後持續進行"
   },
@@ -2375,8 +2462,30 @@
     "link": "https://www.facebook.com/share/p/1LZ5HywGfr/?mibextid=wwXIfr",
     "source": "LINE群組分享 (劉怡蘭)",
     "id": 160,
-    "start_date": "2026-15-12",
-    "end_date": "2026-15-12",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
+    "is_expired": false,
+    "dec_status": "🌟 12/1後持續進行"
+  },
+  {
+    "city": "雲林縣",
+    "raw_city": "雲林",
+    "region": "中部",
+    "title": "【冬季嘉年華】2026 虎尾糖都嘉年華「沿著糖香，走進虎尾」",
+    "period": "115/12月起 (依官方活動總覽)",
+    "content": "慢遊雲林冬季盛事，沿著糖香搭五分車、走訪虎尾眷村老屋與街角在地甜味小店，官方貼文含文末抽獎活動。",
+    "note": "*虎尾冬季活動*文末抽獎*慢遊雲林",
+    "tags": [
+      "推薦活動",
+      "好康優惠"
+    ],
+    "status": "12月進行中",
+    "status_color": "amber",
+    "link": "https://www.facebook.com/share/p/19uHbsdcBD/?mibextid=wwXIfr",
+    "source": "LINE群組分享 (劉怡蘭)",
+    "id": 144,
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31",
     "is_expired": false,
     "dec_status": "🌟 12/1後持續進行"
   },
@@ -3031,6 +3140,28 @@
     "dec_status": "🎆 跨年檔期 (至2027年)"
   },
   {
+    "city": "南投縣",
+    "raw_city": "南投",
+    "region": "中部",
+    "title": "【冬令營報名】2027 仰望南投縣 STEM 教育科學冬令營",
+    "period": "2027/1月寒假 (即日起開放報名)",
+    "content": "與彰師大、南投縣教育處、中興高中合辦，由大學教授設計系列 STEM 探究活動，提供學童科學學習與探究機會。地點：南投縣。",
+    "note": "*STEM科學營*2027寒假*中興高中合辦",
+    "tags": [
+      "推薦活動",
+      "講座課程"
+    ],
+    "status": "跨年/2027",
+    "status_color": "purple",
+    "link": "https://www.facebook.com/share/1AE6ZZoCBE/?mibextid=wwXIfr",
+    "source": "LINE群組分享 (劉怡蘭)",
+    "id": 162,
+    "start_date": "2027-01-01",
+    "end_date": "2027-02-28",
+    "is_expired": false,
+    "dec_status": "🎆 跨年檔期 (至2027年)"
+  },
+  {
     "id": 72,
     "city": "台中市",
     "raw_city": "台中",
@@ -3309,49 +3440,6 @@
     "dec_status": "🎆 跨年檔期 (至2027年)"
   },
   {
-    "id": 13,
-    "city": "基隆市",
-    "raw_city": "基隆",
-    "region": "北部",
-    "title": "黃阿瑪的後宮生活×基隆400童樂會",
-    "link": "https://udn.com/vote2026/story/124652/9770964",
-    "period": "9/24起~2個月",
-    "content": "基隆港內港",
-    "note": "",
-    "tags": [
-      "親子IP"
-    ],
-    "status": "進行中",
-    "status_color": "green",
-    "source": "Pinje部落格 (11/27更新)",
-    "start_date": "2026-09-24",
-    "end_date": "2099-12-31",
-    "is_expired": false,
-    "dec_status": "📌 常態展演 (12月適用)"
-  },
-  {
-    "id": 82,
-    "city": "雲林縣",
-    "raw_city": "雲林",
-    "region": "中部",
-    "title": "廖文和布袋戲五十週年慶-大勇俠系列展",
-    "link": "https://www.facebook.com/yunlin.puppet/posts/pfbid02c2jyn2jNWJFWuhzt1N8Qkj33gw99hFooYA76jasoG8yBEPbkzfhRxHM7vhHp69LLl",
-    "period": "9/24起~未定(週一.二休)",
-    "content": "雲林布袋戲館",
-    "note": "*已去",
-    "tags": [
-      "藝文特展",
-      "親子IP"
-    ],
-    "status": "常態展示",
-    "status_color": "blue",
-    "source": "Pinje部落格 (11/27更新)",
-    "start_date": "2026-09-24",
-    "end_date": "2099-12-31",
-    "is_expired": false,
-    "dec_status": "📌 常態展演 (12月適用)"
-  },
-  {
     "id": 28,
     "city": "新北市",
     "raw_city": "新北",
@@ -3486,28 +3574,6 @@
     "city": "南投縣",
     "raw_city": "南投",
     "region": "中部",
-    "title": "【借書摸彩】南投縣政府文化局圖書館「閱讀．越好運」借書30冊送摸彩券",
-    "period": "即日起至115/12/1(二)截止",
-    "content": "到南投縣參與之公共圖書館單次借閱滿30冊，即可領取摸彩券1張！抽彩色電子書閱讀器、圖書禮券等百份好禮。數量有限送完為止。地點：南投縣各公共圖書館。",
-    "note": "*借書抽獎*彩色電子閱讀器*禮券摸彩",
-    "tags": [
-      "好康優惠",
-      "推薦活動"
-    ],
-    "status": "12月進行中",
-    "status_color": "amber",
-    "link": "https://www.facebook.com/share/p/1FBYtuTMH7/?mibextid=wwXIfr",
-    "source": "LINE群組分享 (劉怡蘭)",
-    "id": 134,
-    "start_date": "2026-12-01",
-    "end_date": "2099-12-31",
-    "is_expired": false,
-    "dec_status": "📌 常態展演 (12月適用)"
-  },
-  {
-    "city": "南投縣",
-    "raw_city": "南投",
-    "region": "中部",
     "title": "【兒童繪畫報名】名間鄉立圖書館 116年1-6月兒童繪畫班（12/5開放報名）",
     "period": "115/12/5(六) 09:00起報名 (116年1-6月週六上課)",
     "content": "課程於星期六上午9:30-11:30，半年共20堂課，預計招收30位學員，報名費3000元整（含材料費）。地點：名間鄉立圖書館。",
@@ -3547,71 +3613,5 @@
     "end_date": "2099-12-31",
     "is_expired": false,
     "dec_status": "📌 常態展演 (12月適用)"
-  },
-  {
-    "city": "雲林縣",
-    "raw_city": "雲林",
-    "region": "中部",
-    "title": "【樂園平日優惠】劍湖山世界 50+ 啡享票專案（喝咖啡玩樂園）",
-    "period": "即日起至115/12/31 (平日適用)",
-    "content": "誰說樂園是小孩專利？50+快樂現在開始！年滿50歲平日入園只要199元/人，再加贈KU COFFEE酷咖啡美學館 100 元抵用券。地點：雲林縣古坑鄉大湖口67號。",
-    "note": "*滿50歲專屬*平日只要199*送100咖啡抵用券*劍湖山",
-    "tags": [
-      "主題樂園",
-      "好康優惠"
-    ],
-    "status": "12月進行中",
-    "status_color": "amber",
-    "link": "https://www.facebook.com/share/r/1JdxMdaWf1/?mibextid=wwXIfr",
-    "source": "LINE群組分享 (劉怡蘭)",
-    "id": 139,
-    "start_date": "2026-12-31",
-    "end_date": "2099-12-31",
-    "is_expired": false,
-    "dec_status": "📌 常態展演 (12月適用)"
-  },
-  {
-    "city": "雲林縣",
-    "raw_city": "雲林",
-    "region": "中部",
-    "title": "【冬季嘉年華】2026 虎尾糖都嘉年華「沿著糖香，走進虎尾」",
-    "period": "115/12月起 (依官方活動總覽)",
-    "content": "慢遊雲林冬季盛事，沿著糖香搭五分車、走訪虎尾眷村老屋與街角在地甜味小店，官方貼文含文末抽獎活動。",
-    "note": "*虎尾冬季活動*文末抽獎*慢遊雲林",
-    "tags": [
-      "推薦活動",
-      "好康優惠"
-    ],
-    "status": "12月進行中",
-    "status_color": "amber",
-    "link": "https://www.facebook.com/share/p/19uHbsdcBD/?mibextid=wwXIfr",
-    "source": "LINE群組分享 (劉怡蘭)",
-    "id": 144,
-    "start_date": "2026-15-12",
-    "end_date": "2099-12-31",
-    "is_expired": false,
-    "dec_status": "📌 常態展演 (12月適用)"
-  },
-  {
-    "city": "南投縣",
-    "raw_city": "南投",
-    "region": "中部",
-    "title": "【冬令營報名】2027 仰望南投縣 STEM 教育科學冬令營",
-    "period": "2027/1月寒假 (即日起開放報名)",
-    "content": "與彰師大、南投縣教育處、中興高中合辦，由大學教授設計系列 STEM 探究活動，提供學童科學學習與探究機會。地點：南投縣。",
-    "note": "*STEM科學營*2027寒假*中興高中合辦",
-    "tags": [
-      "推薦活動",
-      "講座課程"
-    ],
-    "status": "跨年/2027",
-    "status_color": "purple",
-    "link": "https://www.facebook.com/share/1AE6ZZoCBE/?mibextid=wwXIfr",
-    "source": "LINE群組分享 (劉怡蘭)",
-    "id": 162,
-    "start_date": "2026-27-01",
-    "end_date": "2099-12-31",
-    "is_expired": false,
-    "dec_status": "🎆 跨年檔期 (至2027年)"
   }
 ]
